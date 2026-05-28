@@ -2,7 +2,12 @@ import boy from "../assets/boy.png";
 import girl from "../assets/girl.png";
 import holiday from "../assets/holiday.png";
 
-export default function Home({ goToFriend }) {
+export default function Home({
+  goToFriend,
+  goToFirstStd,
+  goToSecondStd,
+  goToHolidayZone,
+}) {
 
   return (
 
@@ -21,6 +26,7 @@ export default function Home({ goToFriend }) {
               <h1 className="text-2xl sm:text-3xl font-black text-blue-700">
                 Chintu Minku
               </h1>
+
               <p className="text-gray-500 font-semibold text-sm sm:text-base">
                 English Adventure
               </p>
@@ -28,22 +34,32 @@ export default function Home({ goToFriend }) {
 
           </div>
 
+          {/* NAV BUTTONS */}
           <div className="flex flex-wrap justify-center gap-3 sm:gap-5 items-center text-sm sm:text-lg">
 
             <button className="bg-blue-500 text-white px-5 py-2 rounded-full font-black">
               Home
             </button>
 
-            <button className="font-bold text-gray-700">
+            <button
+              onClick={goToFirstStd}
+              className="font-bold text-gray-700 hover:text-blue-600"
+            >
               1st Standard
             </button>
 
-            <button className="font-bold text-gray-700">
+            <button
+              onClick={goToSecondStd}
+              className="font-bold text-gray-700 hover:text-blue-600"
+            >
               2nd Standard
             </button>
 
-            <button className="font-bold text-gray-700">
-              Holiday Fun
+            <button
+              onClick={goToHolidayZone}
+              className="font-bold text-gray-700 hover:text-blue-600"
+            >
+              Holiday Zone
             </button>
 
           </div>
@@ -87,7 +103,7 @@ export default function Home({ goToFriend }) {
               <img src={boy} className="w-40 h-52 object-contain mx-auto mt-5" />
 
               <button
-                onClick={goToFriend}
+                onClick={goToFirstStd}
                 className="bg-white text-gray-800 w-full py-4 rounded-full mt-auto font-black text-xl"
               >
                 Start
@@ -106,7 +122,7 @@ export default function Home({ goToFriend }) {
               <img src={girl} className="w-40 h-52 object-contain mx-auto mt-5" />
 
               <button
-                onClick={goToFriend}
+                onClick={goToSecondStd}
                 className="bg-white text-gray-800 w-full py-4 rounded-full mt-auto font-black text-xl"
               >
                 Start
@@ -125,7 +141,7 @@ export default function Home({ goToFriend }) {
               <img src={holiday} className="w-40 h-52 object-contain mx-auto mt-5" />
 
               <button
-                onClick={goToFriend}
+                onClick={goToHolidayZone}
                 className="bg-white text-gray-800 w-full py-4 rounded-full mt-auto font-black text-xl"
               >
                 Start
@@ -137,7 +153,7 @@ export default function Home({ goToFriend }) {
 
         </div>
 
-        {/* 🟡 BOTTOM BAR */}
+        {/* BOTTOM BAR */}
         <div className="bg-yellow-200 text-gray-800 py-6 px-4 sm:px-8 flex flex-col sm:flex-row justify-around items-center gap-4 font-bold text-center">
 
           <div>🛡 Safe Learning</div>

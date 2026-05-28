@@ -1,80 +1,57 @@
 import { useState } from "react";
 
-import Home from "./pages/Home";
-import ChooseFriend from "./pages/ChooseFriend";
-import SelectClass from "./pages/SelectClass";
-import FirstStdChapters from "./pages/FirstStdChapters";
-import SecondStdChapters from "./pages/SecondStdChapters";
-import HolidayFun from "./pages/HolidayZone";
+import Home from "./components/Home";
+import FirstStdChapters from "./components/FirstStdChapters";
+import SecondStdChapters from "./components/SecondStdChapters";
+import HolidayZone from "./components/HolidayZone";
 
-function App() {
+export default function App() {
 
   const [page, setPage] = useState("home");
 
-  const [selectedFriend, setSelectedFriend] = useState("");
-
-  // OPEN FRIEND PAGE
-  const openFriendPage = () => {
-    setPage("friend");
-  };
-
-  // AFTER FRIEND SELECT
-  const handleFriendSelect = (friend) => {
-    setSelectedFriend(friend);
-    setPage("class");
-  };
-
   return (
-    <>
 
-      {/* HOME */}
+    <div>
+
+      {/* HOME PAGE */}
       {page === "home" && (
+
         <Home
-          goToFriend={openFriendPage}
+          goToFirstStd={() => setPage("firststd")}
+          goToSecondStd={() => setPage("secondstd")}
+          goToHolidayZone={() => setPage("holiday")}
         />
+
       )}
 
-      {/* FRIEND PAGE */}
-      {page === "friend" && (
-        <ChooseFriend
-          goBack={() => setPage("home")}
-          goNext={handleFriendSelect}
-        />
-      )}
+      {/* FIRST STANDARD PAGE */}
+      {page === "firststd" && (
 
-      {/* SELECT CLASS */}
-      {page === "class" && (
-        <SelectClass
-          goBack={() => setPage("friend")}
-          goToFirstStd={() => setPage("firstStd")}
-          goToSecondStd={() => setPage("secondStd")}
-          goToHoliday={() => setPage("holiday")}
-        />
-      )}
-
-      {/* FIRST STD */}
-      {page === "firstStd" && (
         <FirstStdChapters
-          goBack={() => setPage("class")}
+          goBack={() => setPage("home")}
         />
+
       )}
 
-      {/* SECOND STD */}
-      {page === "secondStd" && (
+      {/* SECOND STANDARD PAGE */}
+      {page === "secondstd" && (
+
         <SecondStdChapters
-          goBack={() => setPage("class")}
+          goBack={() => setPage("home")}
         />
+
       )}
 
-      {/* HOLIDAY PAGE */}
+      {/* HOLIDAY ZONE PAGE */}
       {page === "holiday" && (
-        <HolidayFun
-          goBack={() => setPage("class")}
+
+        <HolidayZone
+          goBack={() => setPage("home")}
         />
+
       )}
 
-    </>
+    </div>
+
   );
 }
-
-export default App;
