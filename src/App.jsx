@@ -1,57 +1,153 @@
 import { useState } from "react";
 
-import Home from "./components/Home";
-import FirstStdChapters from "./components/FirstStdChapters";
-import SecondStdChapters from "./components/SecondStdChapters";
-import HolidayZone from "./components/HolidayZone";
+import Home from "./pages/Home";
+import ChooseFriend from "./pages/ChooseFriend";
+import SelectClass from "./pages/SelectClass";
+
+import SelfLearning from "./pages/SelfLearning";
+import Fun from "./pages/Fun";
+
+import FirstStdChapters from "./pages/FirstStdChapters";
+import SecondStdChapters from "./pages/SecondStdChapters";
+import HolidayZone from "./pages/HolidayZone";
+
+import Alphabet from "./pages/Alphabet";
+import Numbers from "./pages/Numbers";
+import Colors from "./pages/Colors";
+import Animals from "./pages/Animals";
 
 export default function App() {
 
   const [page, setPage] = useState("home");
 
-  return (
+  // 🧠 track entry path
+  const [entry, setEntry] = useState("home");
 
+  // navigation helper
+  const go = (next) => {
+    setEntry(page);
+    setPage(next);
+  };
+
+  // 🎯 SMART BACK LOGIC (IMPORTANT PART)
+  const goBack = () => {
+
+    // 🔵 FLOW 1: NAVBAR ENTRY → ALWAYS HOME
+    if (entry === "home") {
+      setPage("home");
+      return;
+    }
+
+    // 🟢 FLOW 2: START FLOW BACK RULES
+    if (page === "selectclass") {
+      setPage("friend");
+      return;
+    }
+
+    if (page === "friend") {
+      setPage("home");
+      return;
+    }
+
+    if (page === "firststd" || page === "secondstd" || page === "holiday") {
+      setPage("selectclass");
+      return;
+    }
+
+    if (page === "alphabet" || page === "numbers" || page === "colors" || page === "animals") {
+      setPage("selflearning");
+      return;
+    }
+
+    if (page === "selflearning") {
+      setPage("holiday");
+      return;
+    }
+
+    setPage("home");
+  };
+
+  return (
     <div>
 
-      {/* HOME PAGE */}
+      {/* HOME */}
       {page === "home" && (
-
         <Home
-          goToFirstStd={() => setPage("firststd")}
-          goToSecondStd={() => setPage("secondstd")}
-          goToHolidayZone={() => setPage("holiday")}
+          goToFriend={() => go("friend")}
+          goToSelfLearning={() => go("selflearning")}
+          goToFun={() => go("fun")}
+          goToFirstStd={() => go("firststd")}
+          goToSecondStd={() => go("secondstd")}
+          goToHolidayZone={() => go("holiday")}
         />
-
       )}
 
-      {/* FIRST STANDARD PAGE */}
+      {/* FRIEND */}
+      {page === "friend" && (
+        <ChooseFriend
+          goBack={goBack}
+          goNext={() => go("selectclass")}
+        />
+      )}
+
+      {/* CLASS */}
+      {page === "selectclass" && (
+        <SelectClass
+          goBack={goBack}
+          goNext={(val) => setPage(val)}
+        />
+      )}
+
+      {/* STD PAGES */}
       {page === "firststd" && (
-
-        <FirstStdChapters
-          goBack={() => setPage("home")}
-        />
-
+        <FirstStdChapters goBack={goBack} />
       )}
 
-      {/* SECOND STANDARD PAGE */}
       {page === "secondstd" && (
-
-        <SecondStdChapters
-          goBack={() => setPage("home")}
-        />
-
+        <SecondStdChapters goBack={goBack} />
       )}
 
-      {/* HOLIDAY ZONE PAGE */}
       {page === "holiday" && (
-
         <HolidayZone
-          goBack={() => setPage("home")}
+          goBack={goBack}
+          goToSelfLearning={() => go("selflearning")}
+          goToFun={() => go("fun")}
         />
+      )}
 
+      {/* SELF LEARNING */}
+      {page === "selflearning" && (
+        <SelfLearning
+          goBack={goBack}
+          goToAlphabet={() => go("alphabet")}
+          goToNumbers={() => go("numbers")}
+          goToColors={() => go("colors")}
+          goToAnimals={() => go("animals")}
+        />
+      )}
+
+      {/* GAME PAGES */}
+      {page === "alphabet" && (
+        <Alphabet goBack={goBack} />
+      )}
+
+      {page === "numbers" && (
+        <Numbers goBack={goBack} />
+      )}
+
+      {page === "colors" && (
+        <Colors goBack={goBack} />
+      )}
+
+      {page === "animals" && (
+        <Animals goBack={goBack} />
+      )}
+
+      {/* FUN */}
+      {page === "fun" && (
+        <Fun goBack={() => setPage("home")} />
       )}
 
     </div>
-
   );
 }

@@ -1,4 +1,14 @@
+import { useState } from "react";
+import Colors1 from "./Colors1";
+
 export default function FirstStdChapters({ goBack }) {
+
+  const [showColors, setShowColors] = useState(false);
+
+  // OPEN COLORS PAGE
+  if (showColors) {
+    return <Colors1 goBack={() => setShowColors(false)} />;
+  }
 
   const chapters = [
     { id: 1, title: "Alphabets A–Z", emoji: "🔤", color: "#dcfce7" },
@@ -28,7 +38,7 @@ export default function FirstStdChapters({ goBack }) {
       {/* HEADER */}
       <div className="w-full max-w-3xl flex items-center justify-between mb-6">
 
-        {/* CLEAN BACK BUTTON (NO BACKGROUND) */}
+        {/* BACK BUTTON */}
         <button
           onClick={goBack}
           className="text-green-700 font-bold text-lg"
@@ -59,6 +69,11 @@ export default function FirstStdChapters({ goBack }) {
           return (
             <div
               key={ch.id}
+              onClick={() => {
+                if (ch.title === "Colors") {
+                  setShowColors(true);
+                }
+              }}
               className="rounded-2xl p-4 shadow-md text-center font-bold cursor-pointer hover:scale-105 transition duration-300"
               style={{ backgroundColor: ch.color }}
             >
