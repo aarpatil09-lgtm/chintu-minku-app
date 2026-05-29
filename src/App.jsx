@@ -16,29 +16,42 @@ import Numbers from "./pages/Numbers";
 import Colors from "./pages/Colors";
 import Animals from "./pages/Animals";
 
+import Pronouns from "./pages/Pronouns";
+import DailySentences from "./pages/DailySentences";
+import SchoolThings from "./pages/SchoolThings";
+import FamilyFriends from "./pages/FamilyFriends";
+
+import AnimalsActions from "./pages/AnimalsActions";
+
+import MyDay from "./pages/MyDaily";
+import Opposites from "./pages/Opposites";
+import Stories from "./pages/Stories";
+
+import ReadingPractices from "./pages/ReadingPractices";
+import WritingPractices from "./pages/WritingPractices";
+
+import Quiz from "./pages/Quiz";
+
+// ⭐ ADDED THIS (IMPORTANT FIX)
+import HolidayActivities from "./pages/HolidayActivities";
+
 export default function App() {
 
   const [page, setPage] = useState("home");
-
-  // 🧠 track entry path
   const [entry, setEntry] = useState("home");
 
-  // navigation helper
   const go = (next) => {
     setEntry(page);
     setPage(next);
   };
 
-  // 🎯 SMART BACK LOGIC (IMPORTANT PART)
   const goBack = () => {
 
-    // 🔵 FLOW 1: NAVBAR ENTRY → ALWAYS HOME
     if (entry === "home") {
       setPage("home");
       return;
     }
 
-    // 🟢 FLOW 2: START FLOW BACK RULES
     if (page === "selectclass") {
       setPage("friend");
       return;
@@ -54,7 +67,12 @@ export default function App() {
       return;
     }
 
-    if (page === "alphabet" || page === "numbers" || page === "colors" || page === "animals") {
+    if (
+      page === "alphabet" ||
+      page === "numbers" ||
+      page === "colors" ||
+      page === "animals"
+    ) {
       setPage("selflearning");
       return;
     }
@@ -70,7 +88,6 @@ export default function App() {
   return (
     <div>
 
-      {/* HOME */}
       {page === "home" && (
         <Home
           goToFriend={() => go("friend")}
@@ -82,29 +99,20 @@ export default function App() {
         />
       )}
 
-      {/* FRIEND */}
       {page === "friend" && (
-        <ChooseFriend
-          goBack={goBack}
-          goNext={() => go("selectclass")}
-        />
+        <ChooseFriend goBack={goBack} goNext={() => go("selectclass")} />
       )}
 
-      {/* CLASS */}
       {page === "selectclass" && (
-        <SelectClass
-          goBack={goBack}
-          goNext={(val) => setPage(val)}
-        />
+        <SelectClass goBack={goBack} goNext={(val) => setPage(val)} />
       )}
 
-      {/* STD PAGES */}
       {page === "firststd" && (
         <FirstStdChapters goBack={goBack} />
       )}
 
       {page === "secondstd" && (
-        <SecondStdChapters goBack={goBack} />
+        <SecondStdChapters goBack={goBack} openPage={setPage} />
       )}
 
       {page === "holiday" && (
@@ -115,7 +123,6 @@ export default function App() {
         />
       )}
 
-      {/* SELF LEARNING */}
       {page === "selflearning" && (
         <SelfLearning
           goBack={goBack}
@@ -126,24 +133,60 @@ export default function App() {
         />
       )}
 
-      {/* GAME PAGES */}
-      {page === "alphabet" && (
-        <Alphabet goBack={goBack} />
+      {page === "alphabet" && <Alphabet goBack={goBack} />}
+      {page === "numbers" && <Numbers goBack={goBack} />}
+      {page === "colors" && <Colors goBack={goBack} />}
+      {page === "animals" && <Animals goBack={goBack} />}
+
+      {page === "pronouns" && (
+        <Pronouns goBack={() => setPage("secondstd")} />
       )}
 
-      {page === "numbers" && (
-        <Numbers goBack={goBack} />
+      {page === "dailysentences" && (
+        <DailySentences goBack={() => setPage("secondstd")} />
       )}
 
-      {page === "colors" && (
-        <Colors goBack={goBack} />
+      {page === "schoolthings" && (
+        <SchoolThings goBack={() => setPage("secondstd")} />
       )}
 
-      {page === "animals" && (
-        <Animals goBack={goBack} />
+      {page === "familyfriends" && (
+        <FamilyFriends goBack={() => setPage("secondstd")} />
       )}
 
-      {/* FUN */}
+      {page === "animalsactions" && (
+        <AnimalsActions goBack={() => setPage("secondstd")} />
+      )}
+
+      {page === "myday" && (
+        <MyDay goBack={() => setPage("secondstd")} />
+      )}
+
+      {page === "opposites" && (
+        <Opposites goBack={() => setPage("secondstd")} />
+      )}
+
+      {page === "stories" && (
+        <Stories goBack={() => setPage("secondstd")} />
+      )}
+
+      {page === "reading" && (
+        <ReadingPractices goBack={() => setPage("secondstd")} />
+      )}
+
+      {page === "writing" && (
+        <WritingPractices goBack={() => setPage("secondstd")} />
+      )}
+
+      {/* ⭐ FIXED: HOLIDAY ACTIVITIES PAGE */}
+      {page === "holidayactivities" && (
+        <HolidayActivities goBack={() => setPage("secondstd")} />
+      )}
+
+      {page === "quiz" && (
+        <Quiz goBack={() => setPage("secondstd")} />
+      )}
+
       {page === "fun" && (
         <Fun goBack={() => setPage("home")} />
       )}
